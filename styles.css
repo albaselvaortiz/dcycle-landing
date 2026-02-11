@@ -1,0 +1,198 @@
+/* ---- Global: mendesaltaren-inspired ---- */
+::selection { background-color: #2947FE; color: #fff; }
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* ---- Reveal on scroll ---- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+[data-reveal].revealed { opacity: 1; transform: translateY(0); }
+[data-reveal-delay="1"] { transition-delay: 100ms; }
+[data-reveal-delay="2"] { transition-delay: 200ms; }
+[data-reveal-delay="3"] { transition-delay: 300ms; }
+[data-reveal-delay="4"] { transition-delay: 400ms; }
+[data-reveal-delay="5"] { transition-delay: 500ms; }
+
+/* ---- Step indicator ---- */
+.step-pill { transition: all 0.3s ease; }
+.step-pill[data-active="true"] { background-color: #2947FE; color: white; border-color: #2947FE; }
+.step-pill[data-active="true"] .step-num { background: rgba(255,255,255,0.2); color: white; }
+
+/* ---- Counter ---- */
+.counter { font-variant-numeric: tabular-nums; }
+
+/* ---- Nav link ---- */
+.nav-link { position: relative; opacity: 0.5; transition: opacity 0.2s ease; }
+.nav-link:hover, .nav-link.active { opacity: 1; }
+/* Mega-menu dropdown triggers */
+.nav-dropdown-trigger { position: relative; opacity: 0.5; transition: opacity 0.2s ease; cursor: default; display: flex; align-items: center; gap: 3px; }
+.nav-dropdown-trigger:hover, .nav-dropdown-trigger.active { opacity: 1; }
+.nav-dropdown-trigger .chevron { transition: transform 0.25s ease; }
+.nav-dropdown-trigger.open .chevron { transform: rotate(180deg); }
+/* Mega-menu panel */
+.mega-panel {
+  position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0s 0.2s;
+  transform: translateX(-50%) translateY(6px);
+  z-index: 60;
+}
+.mega-panel.open {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+  transition: opacity 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0s;
+}
+/* Mega-menu item hover */
+.mega-item { display: flex; align-items: flex-start; gap: 14px; padding: 12px 16px; border-radius: 12px; transition: background-color 0.15s ease; }
+.mega-item:hover { background-color: var(--dc-g-5, #F8F9FA); }
+.mega-item .mega-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mega-item .mega-text h4 { font-size: 14px; font-weight: 600; color: var(--dc-g-90, #0A1628); margin: 0; line-height: 1.3; }
+.mega-item .mega-text p { font-size: 12.5px; color: var(--dc-g-50, #64748B); margin: 4px 0 0; line-height: 1.5; }
+/* Use case items — compact with dot */
+.mega-usecase { display: flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 8px; transition: background-color 0.15s ease; font-size: 13.5px; font-weight: 500; color: var(--dc-g-70, #415162); }
+.mega-usecase:hover { background-color: var(--dc-g-5, #F8F9FA); color: var(--dc-g-90, #0A1628); }
+.mega-usecase::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--dc-blue, #2947FE); opacity: 0.25; flex-shrink: 0; transition: opacity 0.15s ease; }
+.mega-usecase:hover::before { opacity: 1; }
+/* Column header */
+.mega-col-header { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dc-g-50, #64748B); padding: 0 16px; margin-bottom: 10px; }
+/* CTA card inside mega-menu */
+.mega-cta { background: var(--dc-g-5, #FAFAFA); border: 1px solid var(--dc-g-20, #E8EAED); border-radius: 14px; padding: 20px 22px; }
+
+/* ---- "The Branch" motif — symmetric forks flanking content ---- */
+/* Two-layer system: base paths (#E0E2E8) always visible,
+   blue overlay paths (#3B82F6) revealed via stroke-dashoffset on scroll.
+   Creates "liquid flowing along branches" effect. */
+.branch-motif {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+/* Base layer: always visible, pale gray */
+.branch-motif .branch-base path {
+  fill: none;
+  stroke: #E0E2E8;
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+.branch-motif .branch-base circle {
+  fill: #E0E2E8;
+}
+/* Blue overlay: revealed top-to-bottom via clipPath on scroll */
+.branch-motif .branch-blue path {
+  fill: none;
+  stroke: #3B82F6;
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+.branch-motif .branch-blue circle {
+  fill: #3B82F6;
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.branch-motif .branch-blue circle.ink-visible { opacity: 1; }
+/* White branch on dark bg — no scroll ink, just draw-in */
+.branch-motif[data-branch-white] path {
+  fill: none;
+  stroke: white;
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  transition: stroke-dashoffset 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.branch-motif[data-branch-white] circle { fill: white; opacity: 0; transition: opacity 0.35s ease; }
+.branch-visible[data-branch-white] path { stroke-dashoffset: 0; }
+.branch-visible[data-branch-white] circle { opacity: 1; }
+/* Stagger white branch paths */
+.branch-motif[data-branch-white] path:nth-of-type(2) { transition-delay: 0.06s; }
+.branch-motif[data-branch-white] path:nth-of-type(3) { transition-delay: 0.12s; }
+.branch-motif[data-branch-white] path:nth-of-type(4) { transition-delay: 0.18s; }
+.branch-motif[data-branch-white] path:nth-of-type(5) { transition-delay: 0.24s; }
+.branch-motif[data-branch-white] path:nth-of-type(6) { transition-delay: 0.30s; }
+.branch-motif[data-branch-white] path:nth-of-type(7) { transition-delay: 0.36s; }
+.branch-motif[data-branch-white] path:nth-of-type(8) { transition-delay: 0.42s; }
+.branch-motif[data-branch-white] path:nth-of-type(9) { transition-delay: 0.48s; }
+.branch-motif[data-branch-white] path:nth-of-type(10) { transition-delay: 0.54s; }
+.branch-motif[data-branch-white] path:nth-of-type(11) { transition-delay: 0.60s; }
+.branch-motif[data-branch-white] path:nth-of-type(12) { transition-delay: 0.66s; }
+
+/* ---- Grid background pattern ---- */
+.grid-bg {
+  background-image: radial-gradient(circle, #E8EAED 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ---- Mobile menu ---- */
+.mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.mobile-menu.open { max-height: 800px; }
+
+/* ---- Marquee logos ---- */
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 35s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ---- Customer carousel ---- */
+.customer-carousel { overflow: hidden; }
+.customer-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.customer-track:hover { animation-play-state: paused; }
+.customer-track .customer-card {
+  width: 380px;
+  flex-shrink: 0;
+}
+
+/* ---- Nav hide on scroll ---- */
+.nav-hidden { transform: translateY(-100%); }
+
+/* ---- Killer Feature: scroll-driven animation ---- */
+.kf-data-card {
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.kf-active .kf-data-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+.kf-connector {
+  height: 0;
+  transition: height 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) 0.4s;
+}
+.kf-active .kf-connector {
+  height: 48px;
+}
+.kf-projects {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) 0.6s;
+}
+.kf-active .kf-projects {
+  opacity: 1;
+  transform: translateY(0);
+}
+.kf-progress-bar {
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.kf-active .kf-progress-bar {
+  /* width set via inline style */
+}
+.kf-progress-bar[data-delay="1"] { transition-delay: 0.8s; }
+.kf-progress-bar[data-delay="2"] { transition-delay: 0.95s; }
+.kf-progress-bar[data-delay="3"] { transition-delay: 1.1s; }
+.kf-progress-bar[data-delay="4"] { transition-delay: 1.25s; }
+.kf-progress-bar[data-delay="5"] { transition-delay: 1.4s; }
+.kf-progress-bar[data-delay="6"] { transition-delay: 1.55s; }
+
+/* ---- Button system ----
+ * PRIMARY (blue): Main conversion CTAs — "Book a demo", hero actions
+ * SECONDARY (outlined): Supporting actions — "See how it works", "API Docs"
+ * TEXT (blue link): Inline links — "Learn more", "View all"
+ * No black buttons — unified around dc-blue for clarity
+*/

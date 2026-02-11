@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dcycle — Collect once. Use everywhere.</title>
+  <meta name="description" content="The ESG platform that connects your data, teams and projects. Collect once, use everywhere — from CSRD to carbon footprint to EcoVadis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            dc: {
+              blue:     '#2947FE',
+              'blue-h': '#1F37CC',
+              'blue-5': '#F0F3FF',
+              'blue-10':'#DBEAFE',
+              'blue-20':'#B4C6FC',
+              white:    '#FFFFFF',
+              'g-5':    '#FAFAFA',
+              'g-10':   '#F4F5F7',
+              'g-20':   '#E8EAED',
+              'g-30':   '#CFD6E1',
+              'g-50':   '#8B95A5',
+              'g-70':   '#415162',
+              'g-90':   '#252429',
+            },
+          },
+          boxShadow: {
+            'dc-sm': '0 1px 2px 0 rgba(37,36,41,0.05)',
+            'dc-md': '0 4px 12px -2px rgba(37,36,41,0.08), 0 2px 4px -2px rgba(37,36,41,0.04)',
+            'dc-lg': '0 8px 24px -4px rgba(37,36,41,0.08), 0 4px 8px -4px rgba(37,36,41,0.04)',
+            'dc-xl': '0 20px 60px -8px rgba(37,36,41,0.12), 0 8px 20px -6px rgba(37,36,41,0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans text-dc-g-90 bg-white antialiased">
+
+  <!-- ========== NAV ========== -->
+  <nav id="main-nav" class="fixed top-0 w-full bg-white/90 backdrop-blur-xl z-50 transition-transform duration-300" data-tour="navbar">
+    <div class="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[64px]">
+      <a href="#hero" class="flex items-center group">
+        <img src="logo_dcycle.png" alt="Dcycle" class="h-[22px] w-auto">
+      </a>
+      <div class="hidden lg:flex items-center gap-8 text-[13px] font-medium text-dc-g-90">
+        <a href="#" class="nav-link">Product</a>
+
+        <!-- Solutions mega-menu trigger -->
+        <div class="relative" data-mega="solutions">
+          <button class="nav-dropdown-trigger text-[13px] font-medium text-dc-g-90" aria-expanded="false">
+            Solutions
+            <svg class="chevron" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="mega-panel bg-white rounded-2xl shadow-dc-xl border border-dc-g-20 p-8" style="width: 760px;">
+            <div class="flex gap-10">
+              <!-- By Industry -->
+              <div style="width: 300px; flex-shrink: 0;">
+                <p class="mega-col-header mb-4">By Industry</p>
+                <div class="flex flex-col gap-1">
+                  <a href="#" class="mega-item">
+                    <div class="mega-icon bg-dc-blue-5">
+                      <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M5 20V8l4-3v15"/><path d="M13 20V4h6v16"/></svg>
+                    </div>
+                    <div class="mega-text">
+                      <h4>Manufacturing</h4>
+                      <p>Production lines and supply chain emissions</p>
+                    </div>
+                  </a>
+                  <a href="#" class="mega-item">
+                    <div class="mega-icon bg-dc-blue-5">
+                      <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    </div>
+                    <div class="mega-text">
+                      <h4>Consulting</h4>
+                      <p>Multi-client portfolio management</p>
+                    </div>
+                  </a>
+                  <a href="#" class="mega-item">
+                    <div class="mega-icon bg-dc-blue-5">
+                      <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/><path d="M12 2L2 7l10 5 10-5L12 2z"/></svg>
+                    </div>
+                    <div class="mega-text">
+                      <h4>Finance</h4>
+                      <p>ESG scoring and regulatory compliance</p>
+                    </div>
+                  </a>
+                  <a href="#" class="mega-item">
+                    <div class="mega-icon bg-dc-blue-5">
+                      <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+                    </div>
+                    <div class="mega-text">
+                      <h4>Logistics</h4>
+                      <p>Fleet emissions and route optimization</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <!-- Divider -->
+              <div class="w-px bg-dc-g-20 -my-2"></div>
+              <!-- By Use Case -->
+              <div class="flex-1">
+                <p class="mega-col-header mb-4">By Use Case</p>
+                <div class="grid grid-cols-2 gap-x-2 gap-y-0.5">
+                  <a href="#" class="mega-usecase">CSRD</a>
+                  <a href="#" class="mega-usecase">LCA</a>
+                  <a href="#" class="mega-usecase">ISO 14001</a>
+                  <a href="#" class="mega-usecase">Supplier</a>
+                  <a href="#" class="mega-usecase">EcoVadis</a>
+                  <a href="#" class="mega-usecase">VSME</a>
+                  <a href="#" class="mega-usecase">EINF</a>
+                  <a href="#" class="mega-usecase">Taxonomy</a>
+                  <a href="#" class="mega-usecase">Double Materiality</a>
+                  <a href="#" class="mega-usecase">Carbon Footprint</a>
+                </div>
+                <!-- CTA card -->
+                <div class="mega-cta mt-6">
+                  <p class="text-[13px] font-semibold text-dc-g-90 mb-1.5">Not sure which fits?</p>
+                  <p class="text-[12px] text-dc-g-50 leading-relaxed mb-4">We'll map your regulatory obligations in 15 minutes.</p>
+                  <a href="#cta" class="inline-flex items-center gap-2 text-[13px] font-semibold text-dc-blue hover:underline">
+                    Book a free assessment <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#customers" class="nav-link">Customers</a>
+
+        <!-- Resources mega-menu trigger -->
+        <div class="relative" data-mega="resources">
+          <button class="nav-dropdown-trigger text-[13px] font-medium text-dc-g-90" aria-expanded="false">
+            Resources
+            <svg class="chevron" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="mega-panel bg-white rounded-2xl shadow-dc-xl border border-dc-g-20 p-8" style="width: 420px;">
+            <div class="flex flex-col gap-1">
+              <a href="#" class="mega-item">
+                <div class="mega-icon bg-amber-50">
+                  <svg width="16" height="16" fill="none" stroke="#D97706" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <div class="mega-text">
+                  <h4>Blog</h4>
+                  <p>Insights on ESG regulation and best practices</p>
+                </div>
+              </a>
+              <a href="#" class="mega-item">
+                <div class="mega-icon bg-emerald-50">
+                  <svg width="16" height="16" fill="none" stroke="#059669" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <div class="mega-text">
+                  <h4>Guides</h4>
+                  <p>CSRD, carbon footprint, and compliance playbooks</p>
+                </div>
+              </a>
+              <a href="#" class="mega-item">
+                <div class="mega-icon bg-violet-50">
+                  <svg width="16" height="16" fill="none" stroke="#7C3AED" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div class="mega-text">
+                  <h4>Help Center</h4>
+                  <p>Tutorials, FAQs, and troubleshooting</p>
+                </div>
+              </a>
+              <a href="#" class="mega-item">
+                <div class="mega-icon bg-dc-blue-5">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div class="mega-text">
+                  <h4>API Documentation</h4>
+                  <p>REST APIs to integrate Dcycle into your systems</p>
+                </div>
+              </a>
+            </div>
+            <!-- CTA -->
+            <div class="mega-cta mt-6">
+              <p class="text-[13px] font-semibold text-dc-g-90 mb-1.5">New to ESG reporting?</p>
+              <p class="text-[12px] text-dc-g-50 leading-relaxed mb-4">Download our free CSRD starter kit — 12 pages, zero jargon.</p>
+              <a href="#" class="inline-flex items-center gap-2 text-[13px] font-semibold text-dc-blue hover:underline">
+                Download free guide <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" class="nav-link">Pricing</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- Language selector -->
+        <div class="relative" id="lang-wrapper">
+          <button id="lang-toggle" class="hidden sm:flex items-center gap-1 text-[12px] font-medium text-dc-g-50 hover:text-dc-g-90 transition-colors px-2 py-2" aria-label="Language">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="lang-current">EN</span>
+            <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="lang-dropdown" class="hidden absolute right-0 top-full mt-1 bg-white rounded-lg shadow-dc-md border border-dc-g-20 py-1 min-w-[100px] z-50">
+            <button class="lang-opt w-full text-left px-3 py-1.5 text-[12px] font-medium text-dc-g-70 hover:bg-dc-g-5 hover:text-dc-g-90 transition-colors" data-lang="EN">English</button>
+            <button class="lang-opt w-full text-left px-3 py-1.5 text-[12px] font-medium text-dc-g-70 hover:bg-dc-g-5 hover:text-dc-g-90 transition-colors" data-lang="ES">Español</button>
+          </div>
+        </div>
+        <a href="#" class="hidden sm:inline-block text-[13px] font-medium text-dc-g-90 opacity-50 hover:opacity-100 transition-opacity px-3 py-2">Sign in</a>
+        <a href="#cta" class="bg-dc-blue text-white text-[13px] font-medium px-5 py-2.5 rounded-xl hover:bg-dc-blue-h transition-colors">Book a demo</a>
+        <button id="hamburger" class="lg:hidden p-1.5 text-dc-g-70 hover:text-dc-g-90" aria-label="Menu">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="mobile-menu lg:hidden bg-white border-t border-dc-g-20 px-6">
+      <div class="py-4 flex flex-col gap-1 text-[13px] font-medium text-dc-g-70">
+        <a href="#" class="py-2 hover:text-dc-g-90">Product</a>
+        <!-- Mobile Solutions accordion -->
+        <div>
+          <button class="mobile-accordion w-full flex items-center justify-between py-2 hover:text-dc-g-90">
+            Solutions
+            <svg class="chevron w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="mobile-accordion-body" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;">
+            <div class="pl-4 pb-2 flex flex-col gap-0.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-dc-g-50 pt-2 pb-1">By Industry</p>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">Manufacturing</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">Consulting</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">Finance</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">Logistics</a>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-dc-g-50 pt-3 pb-1">By Use Case</p>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">CSRD</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">LCA</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">Carbon Footprint</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">ISO 14001</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">EcoVadis</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">Supplier</a>
+            </div>
+          </div>
+        </div>
+        <a href="#customers" class="py-2 hover:text-dc-g-90">Customers</a>
+        <!-- Mobile Resources accordion -->
+        <div>
+          <button class="mobile-accordion w-full flex items-center justify-between py-2 hover:text-dc-g-90">
+            Resources
+            <svg class="chevron w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="mobile-accordion-body" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease;">
+            <div class="pl-4 pb-2 flex flex-col gap-0.5">
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">Blog</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">Guides</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">Help Center</a>
+              <a href="#" class="py-1.5 text-[12px] hover:text-dc-g-90">API Documentation</a>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="py-2 hover:text-dc-g-90">Pricing</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ========== S1: HERO ========== -->
+    <section id="hero" class="relative pt-36 pb-24 px-6 overflow-hidden" data-tour="hero">
+      <!-- Branch motif: hero — connected tree structure from edges -->
+      <svg class="branch-motif inset-0 w-full h-full" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-branch-ink>
+        <g class="branch-base">
+          <!-- LEFT TREE — trunk x=0, branches reach toward content -->
+          <!-- Content area: x=100 (left edge of max-w-1000 centered in 1200) -->
+          <!-- Screenshot card: x≈100 to x≈1100, y≈520-780 -->
+          <path d="M0 60 L0 850"/><!-- trunk -->
+
+          <!-- Branch 1: y=200, reaches toward H1 text area (x≈200=center area) -->
+          <path d="M0 200 Q0 200 10 200 L160 200"/>
+          <path d="M160 200 L160 160 Q160 150 170 150 L230 150"/><!-- sub up toward social proof -->
+
+          <!-- Branch 2: y=350, reaches toward CTA buttons -->
+          <path d="M0 350 Q0 350 10 350 L220 350"/>
+          <path d="M220 350 L220 390 Q220 400 230 400 L300 400"/><!-- sub down -->
+
+          <!-- Branch 3: y=540, reaches screenshot left edge (x≈100) -->
+          <path d="M0 540 Q0 540 10 540 L100 540"/>
+
+          <!-- Branch 4: y=680, long reach toward screenshot mid-left -->
+          <path d="M0 680 Q0 680 10 680 L180 680"/>
+          <path d="M180 680 L180 740 Q180 750 190 750 L260 750"/><!-- sub toward screenshot bottom -->
+          <path d="M180 680 L180 620 Q180 610 190 610 L240 610"/><!-- sub up into screenshot -->
+
+          <circle cx="0" cy="60" r="2"/><circle cx="160" cy="200" r="2"/>
+          <circle cx="230" cy="150" r="2"/><circle cx="220" cy="350" r="2"/>
+          <circle cx="300" cy="400" r="2"/><circle cx="100" cy="540" r="2"/>
+          <circle cx="180" cy="680" r="2"/><circle cx="260" cy="750" r="2"/>
+          <circle cx="240" cy="610" r="2"/><circle cx="0" cy="850" r="2"/>
+
+          <!-- RIGHT TREE — trunk x=1200 -->
+          <path d="M1200 80 L1200 860"/>
+
+          <!-- Branch 1: y=180, toward H1 -->
+          <path d="M1200 180 Q1200 180 1190 180 L1040 180"/>
+          <path d="M1040 180 L1040 140 Q1040 130 1030 130 L970 130"/><!-- sub up -->
+
+          <!-- Branch 2: y=370, toward CTA -->
+          <path d="M1200 370 Q1200 370 1190 370 L1000 370"/>
+
+          <!-- Branch 3: y=560, screenshot right edge -->
+          <path d="M1200 560 Q1200 560 1190 560 L1100 560"/>
+
+          <!-- Branch 4: y=700, deep into screenshot -->
+          <path d="M1200 700 Q1200 700 1190 700 L1020 700"/>
+          <path d="M1020 700 L1020 760 Q1020 770 1010 770 L950 770"/><!-- sub down -->
+          <path d="M1020 700 L1020 640 Q1020 630 1010 630 L960 630"/><!-- sub up -->
+
+          <circle cx="1200" cy="80" r="2"/><circle cx="1040" cy="180" r="2"/>
+          <circle cx="970" cy="130" r="2"/><circle cx="1000" cy="370" r="2"/>
+          <circle cx="1100" cy="560" r="2"/><circle cx="1020" cy="700" r="2"/>
+          <circle cx="950" cy="770" r="2"/><circle cx="960" cy="630" r="2"/>
+          <circle cx="1200" cy="860" r="2"/>
+        </g>
+        <g class="branch-blue">
+          <path d="M0 60 L0 850" data-from="0,60"/>
+          <path d="M0 200 Q0 200 10 200 L160 200" data-from="0,200"/>
+          <path d="M160 200 L160 160 Q160 150 170 150 L230 150" data-from="160,200"/>
+          <path d="M0 350 Q0 350 10 350 L220 350" data-from="0,350"/>
+          <path d="M220 350 L220 390 Q220 400 230 400 L300 400" data-from="220,350"/>
+          <path d="M0 540 Q0 540 10 540 L100 540" data-from="0,540"/>
+          <path d="M0 680 Q0 680 10 680 L180 680" data-from="0,680"/>
+          <path d="M180 680 L180 740 Q180 750 190 750 L260 750" data-from="180,680"/>
+          <path d="M180 680 L180 620 Q180 610 190 610 L240 610" data-from="180,680"/>
+          <circle cx="0" cy="60" r="2"/><circle cx="160" cy="200" r="2"/>
+          <circle cx="230" cy="150" r="2"/><circle cx="220" cy="350" r="2"/>
+          <circle cx="300" cy="400" r="2"/><circle cx="100" cy="540" r="2"/>
+          <circle cx="180" cy="680" r="2"/><circle cx="260" cy="750" r="2"/>
+          <circle cx="240" cy="610" r="2"/><circle cx="0" cy="850" r="2"/>
+          <path d="M1200 80 L1200 860" data-from="1200,80"/>
+          <path d="M1200 180 Q1200 180 1190 180 L1040 180" data-from="1200,180"/>
+          <path d="M1040 180 L1040 140 Q1040 130 1030 130 L970 130" data-from="1040,180"/>
+          <path d="M1200 370 Q1200 370 1190 370 L1000 370" data-from="1200,370"/>
+          <path d="M1200 560 Q1200 560 1190 560 L1100 560" data-from="1200,560"/>
+          <path d="M1200 700 Q1200 700 1190 700 L1020 700" data-from="1200,700"/>
+          <path d="M1020 700 L1020 760 Q1020 770 1010 770 L950 770" data-from="1020,700"/>
+          <path d="M1020 700 L1020 640 Q1020 630 1010 630 L960 630" data-from="1020,700"/>
+          <circle cx="1200" cy="80" r="2"/><circle cx="1040" cy="180" r="2"/>
+          <circle cx="970" cy="130" r="2"/><circle cx="1000" cy="370" r="2"/>
+          <circle cx="1100" cy="560" r="2"/><circle cx="1020" cy="700" r="2"/>
+          <circle cx="950" cy="770" r="2"/><circle cx="960" cy="630" r="2"/>
+          <circle cx="1200" cy="860" r="2"/>
+        </g>
+      </svg>
+      <div class="max-w-[800px] mx-auto text-center relative z-10">
+        <!-- Social proof ABOVE H1 -->
+        <div class="flex items-center justify-center gap-2 mb-8" data-reveal>
+          <div class="flex -space-x-1.5">
+            <div class="w-5 h-5 rounded-full bg-dc-blue-5 border-2 border-white"></div>
+            <div class="w-5 h-5 rounded-full bg-dc-blue-10 border-2 border-white"></div>
+            <div class="w-5 h-5 rounded-full bg-dc-blue-20 border-2 border-white"></div>
+          </div>
+          <span class="text-[13px] font-semibold text-dc-g-90">2,000+ companies</span>
+          <span class="text-[12px] text-dc-g-50">trust Dcycle</span>
+        </div>
+
+        <h1 class="text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[1.05] text-dc-g-90 mb-6" data-reveal data-reveal-delay="1">
+          One workspace.<br><span class="text-dc-blue">All your ESG data.</span>
+        </h1>
+        <h2 class="text-[clamp(1rem,1.8vw,1.15rem)] font-normal text-dc-g-50 leading-[1.6] max-w-[480px] mx-auto mb-10" data-reveal data-reveal-delay="2">
+          Stop managing spreadsheets, emails, and silos. Start collaborating on what actually matters.
+        </h2>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12" data-tour="cta-book-demo" data-reveal data-reveal-delay="3">
+          <a href="#cta" class="bg-dc-blue text-white text-[14px] font-medium px-7 py-3 rounded-xl hover:bg-dc-blue-h transition-all shadow-dc-md">Book a demo</a>
+          <a href="#how-it-works" class="text-[14px] font-medium text-dc-g-70 px-7 py-3 rounded-xl border border-dc-g-20 hover:border-dc-g-30 hover:text-dc-g-90 transition-all" data-tour="cta-how-it-works">
+            See how it works
+            <svg class="inline-block ml-1 -mt-px" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Logo bar ABOVE the preview (visible on first screen) -->
+      <div class="max-w-[900px] mx-auto mb-10">
+        <p class="text-[11px] font-medium text-dc-g-50 uppercase tracking-[0.08em] mb-5 text-center">Trusted by leading European companies</p>
+        <div class="overflow-hidden">
+          <div class="flex items-center gap-12 marquee-track" style="width: max-content;">
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Sabadell</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Pikolin</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Dominion</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Azkoyen</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Cantabria Labs</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Saltoki</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">IFA</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Reale</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">AWWG</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Dynasol</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Monells</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Finsolutia</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">BlueSun</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">KLN Iberia</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Sabadell</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Pikolin</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Dominion</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Azkoyen</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Cantabria Labs</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Saltoki</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">IFA</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Reale</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">AWWG</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Dynasol</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Monells</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">Finsolutia</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">BlueSun</span>
+            <span class="text-[14px] font-semibold text-dc-g-30 whitespace-nowrap tracking-wide">KLN Iberia</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product screenshot -->
+      <div class="max-w-[1000px] mx-auto">
+        <div class="relative rounded-3xl border border-dc-g-20 bg-dc-g-5 shadow-dc-xl overflow-hidden" data-tour="hero-video">
+          <img src="dashboard-preview.png" alt="Dcycle platform — project progress, team activity, and reporting overview" class="w-full h-auto block" loading="eager"/>
+        </div>
+      </div>
+
+      <!-- Trust strip: TUV + G2 -->
+      <div class="max-w-[600px] mx-auto mt-8 flex items-center justify-center gap-8" data-reveal data-reveal-delay="4">
+        <div class="flex items-center gap-2.5">
+          <svg width="20" height="20" fill="none" stroke="#415162" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span class="text-[12px] font-semibold text-dc-g-50">TUV Rheinland verified</span>
+        </div>
+        <div class="w-px h-4 bg-dc-g-20"></div>
+        <div class="flex items-center gap-2">
+          <div class="flex gap-0.5">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          </div>
+          <span class="text-[12px] font-semibold text-dc-g-50">4.8 on G2</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== S2: THE PROBLEM ========== -->
+    <section id="problem" class="py-28 px-6 border-t border-dc-g-20" data-tour="problem">
+      <div class="max-w-[1000px] mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-[12px] font-medium text-dc-blue uppercase tracking-[0.08em] mb-4" data-reveal>The problem</p>
+          <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.15] mb-4" data-reveal data-reveal-delay="1">ESG data is broken</h2>
+          <p class="text-[16px] text-dc-g-50 max-w-[480px] mx-auto" data-reveal data-reveal-delay="2">Same data collected multiple times. Scattered across tools. Impossible to audit.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-dc-g-20 rounded-xl overflow-hidden shadow-dc-md" data-reveal data-reveal-delay="3">
+          <div class="bg-white p-8" data-tour="problem-card-1">
+            <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center mb-5">
+              <svg width="18" height="18" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <p class="text-[15px] font-semibold text-dc-g-90 mb-2">Duplicated effort</p>
+            <p class="text-[13px] text-dc-g-50 leading-relaxed">The same data is collected 4 times for 4 different reports. Different teams, different spreadsheets, zero coordination.</p>
+          </div>
+          <div class="bg-white p-8" data-tour="problem-card-2">
+            <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center mb-5">
+              <svg width="18" height="18" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <p class="text-[15px] font-semibold text-dc-g-90 mb-2">Months of manual work</p>
+            <p class="text-[13px] text-dc-g-50 leading-relaxed">Teams spend quarters on data collection and formatting instead of analysis and decision-making.</p>
+          </div>
+          <div class="bg-white p-8" data-tour="problem-card-3">
+            <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center mb-5">
+              <svg width="18" height="18" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 9v4"/><circle cx="12" cy="17" r="0.5" fill="#2947FE"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+            </div>
+            <p class="text-[15px] font-semibold text-dc-g-90 mb-2">Audit gaps</p>
+            <p class="text-[13px] text-dc-g-50 leading-relaxed">No traceability, no single source of truth. Auditors find gaps that teams didn't know existed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== S3: HOW IT WORKS ========== -->
+    <section id="how-it-works" class="py-28 px-6 bg-dc-g-5 border-t border-dc-g-20" data-tour="how-it-works">
+      <div class="max-w-[1000px] mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-[12px] font-medium text-dc-blue uppercase tracking-[0.08em] mb-4" data-reveal>How it works</p>
+          <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.15] mb-4" data-reveal data-reveal-delay="1">Three steps to own your data</h2>
+          <p class="text-[16px] text-dc-g-50 max-w-[480px] mx-auto" data-reveal data-reveal-delay="2">Collect it once. Connect it everywhere. Act on what matters.</p>
+        </div>
+
+        <!-- Step pills -->
+        <div class="sticky top-[60px] z-10 bg-dc-g-5/95 backdrop-blur-sm py-4 mb-16 flex items-center justify-center gap-3" id="step-nav">
+          <button class="step-pill flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium border border-dc-g-20 bg-white text-dc-g-70 transition-all" data-active="true" data-step="0">
+            <span class="step-num w-5 h-5 rounded-full bg-dc-g-10 text-dc-g-50 text-[11px] flex items-center justify-center font-semibold">1</span>
+            Collect
+          </button>
+          <button class="step-pill flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium border border-dc-g-20 bg-white text-dc-g-70 transition-all" data-active="false" data-step="1">
+            <span class="step-num w-5 h-5 rounded-full bg-dc-g-10 text-dc-g-50 text-[11px] flex items-center justify-center font-semibold">2</span>
+            Connect
+          </button>
+          <button class="step-pill flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium border border-dc-g-20 bg-white text-dc-g-70 transition-all" data-active="false" data-step="2">
+            <span class="step-num w-5 h-5 rounded-full bg-dc-g-10 text-dc-g-50 text-[11px] flex items-center justify-center font-semibold">3</span>
+            Act
+          </button>
+        </div>
+
+        <div class="space-y-32 relative">
+          <!-- Branch connector between step cards — drawn by JS -->
+          <svg id="steps-branch" class="branch-motif hidden lg:block" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;" aria-hidden="true">
+          </svg>
+          <!-- Step 1: Collect -->
+          <div class="step-panel grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center" data-tour="step-collect" data-reveal>
+            <div>
+              <div class="flex items-center gap-3 mb-6">
+                <span class="text-[12px] font-semibold text-dc-blue bg-dc-blue-5 px-2.5 py-1 rounded-md">01</span>
+                <span class="text-[12px] font-medium text-dc-g-50 uppercase tracking-[0.06em]">Collect</span>
+              </div>
+              <h3 class="text-[24px] font-bold tracking-[-0.02em] leading-[1.2] mb-4">Integrate and automate your data collection</h3>
+              <p class="text-[15px] text-dc-g-50 leading-relaxed mb-8">Connect your ERP, invoices, spreadsheets, or just drag and drop. Dcycle ingests, classifies and validates automatically. You collect each data point once.</p>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 text-[13px] text-dc-g-70">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  API integrations — SAP, Sage, Dynamics, TravelPerk
+                </div>
+                <div class="flex items-center gap-3 text-[13px] text-dc-g-70">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  Drag and drop invoices, PDFs, Excel files
+                </div>
+                <div class="flex items-center gap-3 text-[13px] text-dc-g-70">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  Automatic classification and validation
+                </div>
+                <div class="flex items-center gap-3 text-[13px] text-dc-g-70">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  Multi-entity, multi-country support
+                </div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-dc-g-20 bg-white shadow-dc-lg overflow-hidden" data-step-card="1">
+              <div class="aspect-[4/3] grid-bg flex items-center justify-center relative">
+                <!-- Software preview placeholder: Data upload UI -->
+                <div class="w-[80%] max-w-[300px]">
+                  <div class="bg-white rounded-lg shadow-dc-md border border-dc-g-20 p-4">
+                    <div class="flex items-center gap-2 mb-3">
+                      <div class="w-3 h-3 rounded-full bg-dc-blue/20"></div>
+                      <div class="h-2 bg-dc-g-20 rounded-full w-24"></div>
+                    </div>
+                    <div class="border-2 border-dashed border-dc-blue/20 rounded-lg p-6 text-center">
+                      <svg class="mx-auto mb-2" width="24" height="24" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      <p class="text-[11px] text-dc-g-50">Drop files here</p>
+                    </div>
+                    <div class="mt-3 space-y-2">
+                      <div class="flex items-center gap-2 bg-dc-g-5 rounded-md px-3 py-1.5">
+                        <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                        <div class="h-1.5 bg-dc-g-20 rounded-full flex-1"></div>
+                        <span class="text-[9px] text-dc-g-50">Done</span>
+                      </div>
+                      <div class="flex items-center gap-2 bg-dc-g-5 rounded-md px-3 py-1.5">
+                        <div class="w-2 h-2 rounded-full bg-dc-blue"></div>
+                        <div class="h-1.5 bg-dc-blue/20 rounded-full flex-1 relative overflow-hidden"><div class="absolute inset-y-0 left-0 w-3/4 bg-dc-blue/40 rounded-full"></div></div>
+                        <span class="text-[9px] text-dc-g-50">75%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Connect -->
+          <div class="step-panel grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center" data-tour="step-connect" data-reveal>
+            <div class="lg:order-2">
+              <div class="flex items-center gap-3 mb-6">
+                <span class="text-[12px] font-semibold text-dc-blue bg-dc-blue-5 px-2.5 py-1 rounded-md">02</span>
+                <span class="text-[12px] font-medium text-dc-g-50 uppercase tracking-[0.06em]">Connect</span>
+              </div>
+              <h3 class="text-[24px] font-bold tracking-[-0.02em] leading-[1.2] mb-4">One data point feeds every project</h3>
+              <p class="text-[15px] text-dc-g-50 leading-relaxed mb-8">Each piece of data is automatically connected to every project that needs it. Carbon footprint, CSRD, ISO, EcoVadis. No re-entry. No silos.</p>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 text-[13px] text-dc-g-70">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  One upload feeds Carbon, CSRD, ISO, LCA, EcoVadis
+                </div>
+                <div class="flex items-center gap-3 text-[13px] text-dc-g-70">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  Cross-team collaboration with roles and permissions
+                </div>
+                <div class="flex items-center gap-3 text-[13px] text-dc-g-70">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  Full traceability — who uploaded what, when, where
+                </div>
+              </div>
+            </div>
+            <div class="lg:order-1 rounded-xl border border-dc-g-20 bg-white shadow-dc-lg overflow-hidden" data-step-card="2">
+              <div class="aspect-[4/3] grid-bg flex items-center justify-center relative">
+                <!-- Software preview placeholder: Connected projects -->
+                <div class="w-[80%] max-w-[300px]">
+                  <div class="bg-white rounded-lg shadow-dc-md border border-dc-g-20 p-4">
+                    <div class="flex items-center gap-2 mb-3">
+                      <div class="w-3 h-3 rounded-full bg-dc-blue/20"></div>
+                      <div class="h-2 bg-dc-g-20 rounded-full w-20"></div>
+                      <div class="ml-auto h-2 bg-dc-g-20 rounded-full w-12"></div>
+                    </div>
+                    <div class="space-y-2">
+                      <div class="flex items-center gap-2 p-2 rounded-md bg-dc-blue-5 border border-dc-blue/10">
+                        <div class="w-6 h-6 rounded bg-dc-blue/15 flex items-center justify-center"><svg width="12" height="12" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+                        <div><div class="h-1.5 bg-dc-blue/30 rounded-full w-16 mb-1"></div><div class="h-1 bg-dc-g-20 rounded-full w-10"></div></div>
+                        <svg class="ml-auto" width="12" height="12" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="flex items-center gap-2 p-2 rounded-md bg-dc-g-5">
+                        <div class="w-6 h-6 rounded bg-dc-g-10 flex items-center justify-center"><svg width="12" height="12" fill="none" stroke="#8B95A5" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+                        <div><div class="h-1.5 bg-dc-g-30 rounded-full w-14 mb-1"></div><div class="h-1 bg-dc-g-20 rounded-full w-8"></div></div>
+                        <svg class="ml-auto" width="12" height="12" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="flex items-center gap-2 p-2 rounded-md bg-dc-g-5">
+                        <div class="w-6 h-6 rounded bg-dc-g-10 flex items-center justify-center"><svg width="12" height="12" fill="none" stroke="#8B95A5" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                        <div><div class="h-1.5 bg-dc-g-30 rounded-full w-12 mb-1"></div><div class="h-1 bg-dc-g-20 rounded-full w-10"></div></div>
+                        <svg class="ml-auto" width="12" height="12" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Act -->
+          <div class="step-panel grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center" data-tour="step-act" data-reveal>
+            <div>
+              <div class="flex items-center gap-3 mb-6">
+                <span class="text-[12px] font-semibold text-dc-blue bg-dc-blue-5 px-2.5 py-1 rounded-md">03</span>
+                <span class="text-[12px] font-medium text-dc-g-50 uppercase tracking-[0.06em]">Act</span>
+              </div>
+              <h3 class="text-[24px] font-bold tracking-[-0.02em] leading-[1.2] mb-4">From data to decisions, not just reports</h3>
+              <p class="text-[15px] text-dc-g-50 leading-relaxed mb-8">Generate audit-ready reports. Identify which supplier to change. Find where to cut emissions. Respond to client requests instantly. Your data drives action.</p>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 text-[13px] text-dc-g-70">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  Audit-ready reports — CSRD, MITECO, ISO 14064
+                </div>
+                <div class="flex items-center gap-3 text-[13px] text-dc-g-70">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  Product insights — materials, suppliers, hotspots
+                </div>
+                <div class="flex items-center gap-3 text-[13px] text-dc-g-70">
+                  <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  Certifications — EcoVadis, Carbon Neutral, XBRL
+                </div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-dc-g-20 bg-white shadow-dc-lg overflow-hidden" data-step-card="3">
+              <div class="aspect-[4/3] grid-bg flex items-center justify-center relative">
+                <!-- Software preview placeholder: Report/dashboard -->
+                <div class="w-[80%] max-w-[300px]">
+                  <div class="bg-white rounded-lg shadow-dc-md border border-dc-g-20 p-4">
+                    <div class="flex items-center gap-2 mb-4">
+                      <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                      <div class="h-2 bg-dc-g-20 rounded-full w-16"></div>
+                      <span class="text-[9px] text-green-600 font-medium ml-auto">Ready</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                      <div class="bg-dc-g-5 rounded-md p-2 text-center">
+                        <div class="text-[14px] font-bold text-dc-g-90">1,240</div>
+                        <div class="text-[8px] text-dc-g-50">tCO2e</div>
+                      </div>
+                      <div class="bg-dc-g-5 rounded-md p-2 text-center">
+                        <div class="text-[14px] font-bold text-dc-blue">-18%</div>
+                        <div class="text-[8px] text-dc-g-50">vs last year</div>
+                      </div>
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="flex items-center gap-2"><div class="h-2 bg-dc-blue rounded-full" style="width:70%"></div><span class="text-[8px] text-dc-g-50">Scope 1</span></div>
+                      <div class="flex items-center gap-2"><div class="h-2 bg-dc-blue/60 rounded-full" style="width:50%"></div><span class="text-[8px] text-dc-g-50">Scope 2</span></div>
+                      <div class="flex items-center gap-2"><div class="h-2 bg-dc-blue/30 rounded-full" style="width:90%"></div><span class="text-[8px] text-dc-g-50">Scope 3</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline CTA -->
+        <div class="text-center mt-16" data-reveal>
+          <a href="#cta" class="inline-flex items-center gap-2 text-[14px] font-medium text-dc-blue hover:text-dc-blue-h transition-colors">
+            See it in action — book a demo
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== S4: KILLER FEATURE (new scroll animation) ========== -->
+    <section id="killer-feature" class="relative py-28 px-6 border-t border-dc-g-20 overflow-hidden" data-tour="killer-feature">
+      <!-- Branch motif: killer feature — connected trees, left only (right clean for diagram) -->
+      <svg class="branch-motif inset-0 w-full h-full" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-branch-ink>
+        <g class="branch-base">
+          <!-- LEFT TREE — trunk x=0, branches reach toward KF content -->
+          <!-- Content: header y≈60-120, 90% stat y≈170, data card y≈230, connector y≈280, project grid y≈320-560 -->
+          <!-- Content left edge: x≈150 (max-w-900 centered = 150 to 1050) -->
+          <path d="M0 40 L0 760"/><!-- trunk -->
+
+          <!-- Branch 1: y=120, reaches toward section header -->
+          <path d="M0 120 Q0 120 10 120 L200 120"/>
+
+          <!-- Branch 2: y=280, reaches toward data card / connector area -->
+          <path d="M0 280 Q0 280 10 280 L250 280"/>
+          <path d="M250 280 L250 230 Q250 220 260 220 L320 220"/><!-- sub up toward data card -->
+          <path d="M250 280 L250 340 Q250 350 260 350 L150 350"/><!-- sub down toward first card row edge -->
+
+          <!-- Branch 3: y=480, reaches toward bottom project cards -->
+          <path d="M0 480 Q0 480 10 480 L150 480"/>
+          <path d="M150 480 L150 530 Q150 540 160 540 L220 540"/><!-- sub toward card bottom edge -->
+
+          <!-- Branch 4: y=680, short stub near CTA area -->
+          <path d="M0 680 Q0 680 10 680 L100 680"/>
+
+          <circle cx="0" cy="40" r="2"/><circle cx="200" cy="120" r="2"/>
+          <circle cx="250" cy="280" r="2"/><circle cx="320" cy="220" r="2"/>
+          <circle cx="150" cy="350" r="2"/><circle cx="150" cy="480" r="2"/>
+          <circle cx="220" cy="540" r="2"/><circle cx="100" cy="680" r="2"/>
+          <circle cx="0" cy="760" r="2"/>
+
+          <!-- RIGHT TREE — trunk x=1200 -->
+          <!-- Content right edge: x≈1050 -->
+          <path d="M1200 60 L1200 770"/>
+
+          <!-- Branch 1: y=100, toward header right side -->
+          <path d="M1200 100 Q1200 100 1190 100 L1050 100"/>
+
+          <!-- Branch 2: y=320, reaches toward first project card row -->
+          <path d="M1200 320 Q1200 320 1190 320 L1050 320"/>
+          <path d="M1050 320 L1050 380 Q1050 390 1040 390 L980 390"/><!-- sub down between card rows -->
+
+          <!-- Branch 3: y=500, reaches toward second project card row -->
+          <path d="M1200 500 Q1200 500 1190 500 L1000 500"/>
+          <path d="M1000 500 L1000 550 Q1000 560 990 560 L940 560"/><!-- sub toward card bottom -->
+          <path d="M1000 500 L1000 450 Q1000 440 990 440 L950 440"/><!-- sub up between cards -->
+
+          <!-- Branch 4: y=660, short -->
+          <path d="M1200 660 Q1200 660 1190 660 L1100 660"/>
+
+          <circle cx="1200" cy="60" r="2"/><circle cx="1050" cy="100" r="2"/>
+          <circle cx="1050" cy="320" r="2"/><circle cx="980" cy="390" r="2"/>
+          <circle cx="1000" cy="500" r="2"/><circle cx="940" cy="560" r="2"/>
+          <circle cx="950" cy="440" r="2"/><circle cx="1100" cy="660" r="2"/>
+          <circle cx="1200" cy="770" r="2"/>
+        </g>
+        <g class="branch-blue">
+          <path d="M0 40 L0 760" data-from="0,40"/>
+          <path d="M0 120 Q0 120 10 120 L200 120" data-from="0,120"/>
+          <path d="M0 280 Q0 280 10 280 L250 280" data-from="0,280"/>
+          <path d="M250 280 L250 230 Q250 220 260 220 L320 220" data-from="250,280"/>
+          <path d="M250 280 L250 340 Q250 350 260 350 L150 350" data-from="250,280"/>
+          <path d="M0 480 Q0 480 10 480 L150 480" data-from="0,480"/>
+          <path d="M150 480 L150 530 Q150 540 160 540 L220 540" data-from="150,480"/>
+          <path d="M0 680 Q0 680 10 680 L100 680" data-from="0,680"/>
+          <circle cx="0" cy="40" r="2"/><circle cx="200" cy="120" r="2"/>
+          <circle cx="250" cy="280" r="2"/><circle cx="320" cy="220" r="2"/>
+          <circle cx="150" cy="350" r="2"/><circle cx="150" cy="480" r="2"/>
+          <circle cx="220" cy="540" r="2"/><circle cx="100" cy="680" r="2"/>
+          <circle cx="0" cy="760" r="2"/>
+          <path d="M1200 60 L1200 770" data-from="1200,60"/>
+          <path d="M1200 100 Q1200 100 1190 100 L1050 100" data-from="1200,100"/>
+          <path d="M1200 320 Q1200 320 1190 320 L1050 320" data-from="1200,320"/>
+          <path d="M1050 320 L1050 380 Q1050 390 1040 390 L980 390" data-from="1050,320"/>
+          <path d="M1200 500 Q1200 500 1190 500 L1000 500" data-from="1200,500"/>
+          <path d="M1000 500 L1000 550 Q1000 560 990 560 L940 560" data-from="1000,500"/>
+          <path d="M1000 500 L1000 450 Q1000 440 990 440 L950 440" data-from="1000,500"/>
+          <path d="M1200 660 Q1200 660 1190 660 L1100 660" data-from="1200,660"/>
+          <circle cx="1200" cy="60" r="2"/><circle cx="1050" cy="100" r="2"/>
+          <circle cx="1050" cy="320" r="2"/><circle cx="980" cy="390" r="2"/>
+          <circle cx="1000" cy="500" r="2"/><circle cx="940" cy="560" r="2"/>
+          <circle cx="950" cy="440" r="2"/><circle cx="1100" cy="660" r="2"/>
+          <circle cx="1200" cy="770" r="2"/>
+        </g>
+      </svg>
+      <div class="max-w-[1000px] mx-auto relative z-10">
+        <div class="text-center mb-6">
+          <p class="text-[12px] font-medium text-dc-blue uppercase tracking-[0.08em] mb-4" data-reveal>The core advantage</p>
+          <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.15] mb-4" data-reveal data-reveal-delay="1">One data point. Every framework.</h2>
+          <p class="text-[16px] text-dc-g-50 max-w-[520px] mx-auto" data-reveal data-reveal-delay="2">Upload an electricity bill once. It automatically feeds your carbon footprint, CSRD report, ISO certification, EcoVadis score, and more.</p>
+        </div>
+
+        <!-- Integrated 90% stat -->
+        <div class="flex items-center justify-center gap-3 mb-16" data-reveal data-reveal-delay="3">
+          <span class="text-[24px] font-bold text-dc-blue">90%</span>
+          <span class="text-[14px] text-dc-g-50">of your CSRD data is reused across other reports</span>
+        </div>
+
+        <!-- Scroll animation: Data point drops onto project rows -->
+        <div id="kf-diagram" class="max-w-[900px] mx-auto" data-tour="killer-feature-diagram">
+          <!-- Data card (top) -->
+          <div class="kf-data-card flex justify-center mb-0">
+            <div class="inline-flex items-center gap-3 bg-white text-dc-g-90 border border-dc-g-20 px-5 py-3.5 rounded-2xl shadow-dc-lg">
+              <svg width="20" height="20" fill="none" stroke="#3B82F6" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <div>
+                <p class="text-[13px] font-semibold">Electricity bill</p>
+                <p class="text-[11px] text-dc-g-50">Q1 2026 — 45,320 kWh</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connector: branch-style fork from card to 3-col grid -->
+          <div class="kf-connector flex justify-center overflow-hidden">
+            <svg class="w-full" style="height:48px" viewBox="0 0 900 48" preserveAspectRatio="xMidYMid meet" fill="none">
+              <!-- Trunk down from card -->
+              <path d="M450 0 L450 18" stroke="#E0E2E8" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+              <circle cx="450" cy="18" r="2" fill="#E0E2E8"/>
+              <!-- Left fork -->
+              <path d="M450 18 L450 26 Q450 32 420 32 L180 32 Q150 32 150 38 L150 48" stroke="#E0E2E8" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+              <!-- Center continues -->
+              <path d="M450 18 L450 48" stroke="#E0E2E8" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+              <!-- Right fork -->
+              <path d="M450 18 L450 26 Q450 32 480 32 L720 32 Q750 32 750 38 L750 48" stroke="#E0E2E8" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+              <!-- Endpoint dots -->
+              <circle cx="150" cy="48" r="2" fill="#E0E2E8"/>
+              <circle cx="450" cy="48" r="2" fill="#E0E2E8"/>
+              <circle cx="750" cy="48" r="2" fill="#E0E2E8"/>
+            </svg>
+          </div>
+
+          <!-- Project rows -->
+          <div class="kf-projects grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <div class="bg-white rounded-xl border border-dc-g-20 p-4 flex items-center gap-4 shadow-dc-sm">
+              <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center flex-shrink-0">
+                <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[13px] font-semibold text-dc-g-90">Carbon Footprint</span>
+                  <span class="text-[12px] font-semibold text-dc-blue kf-percent" data-target="100">0%</span>
+                </div>
+                <div class="h-1.5 bg-dc-g-10 rounded-full overflow-hidden">
+                  <div class="kf-progress-bar h-full bg-dc-blue rounded-full" data-delay="1" data-width="100"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-dc-g-20 p-4 flex items-center gap-4 shadow-dc-sm">
+              <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center flex-shrink-0">
+                <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[13px] font-semibold text-dc-g-90">CSRD Report</span>
+                  <span class="text-[12px] font-semibold text-dc-blue kf-percent" data-target="100">0%</span>
+                </div>
+                <div class="h-1.5 bg-dc-g-10 rounded-full overflow-hidden">
+                  <div class="kf-progress-bar h-full bg-dc-blue rounded-full" data-delay="2" data-width="100"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-dc-g-20 p-4 flex items-center gap-4 shadow-dc-sm">
+              <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center flex-shrink-0">
+                <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[13px] font-semibold text-dc-g-90">ISO 14064</span>
+                  <span class="text-[12px] font-semibold text-dc-blue kf-percent" data-target="73">0%</span>
+                </div>
+                <div class="h-1.5 bg-dc-g-10 rounded-full overflow-hidden">
+                  <div class="kf-progress-bar h-full bg-dc-blue rounded-full" data-delay="3" data-width="73"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-dc-g-20 p-4 flex items-center gap-4 shadow-dc-sm">
+              <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center flex-shrink-0">
+                <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[13px] font-semibold text-dc-g-90">EcoVadis</span>
+                  <span class="text-[12px] font-semibold text-dc-blue kf-percent" data-target="88">0%</span>
+                </div>
+                <div class="h-1.5 bg-dc-g-10 rounded-full overflow-hidden">
+                  <div class="kf-progress-bar h-full bg-dc-blue rounded-full" data-delay="4" data-width="88"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-dc-g-20 p-4 flex items-center gap-4 shadow-dc-sm">
+              <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center flex-shrink-0">
+                <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[13px] font-semibold text-dc-g-90">LCA</span>
+                  <span class="text-[12px] font-semibold text-dc-blue kf-percent" data-target="64">0%</span>
+                </div>
+                <div class="h-1.5 bg-dc-g-10 rounded-full overflow-hidden">
+                  <div class="kf-progress-bar h-full bg-dc-blue rounded-full" data-delay="5" data-width="64"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-dc-g-20 p-4 flex items-center gap-4 shadow-dc-sm">
+              <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center flex-shrink-0">
+                <svg width="16" height="16" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[13px] font-semibold text-dc-g-90">Supplier Engagement</span>
+                  <span class="text-[12px] font-semibold text-dc-blue kf-percent" data-target="45">0%</span>
+                </div>
+                <div class="h-1.5 bg-dc-g-10 rounded-full overflow-hidden">
+                  <div class="kf-progress-bar h-full bg-dc-blue rounded-full" data-delay="6" data-width="45"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline CTA -->
+        <div class="text-center mt-14" data-reveal>
+          <a href="#cta" class="bg-dc-blue text-white text-[14px] font-medium px-6 py-2.5 rounded-xl hover:bg-dc-blue-h transition-colors shadow-dc-sm inline-block">Book a demo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== S5: IMPACT METRICS ========== -->
+    <section id="impact" class="py-28 px-6 bg-dc-g-5 border-t border-dc-g-20" data-tour="impact">
+      <div class="max-w-[1000px] mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-[12px] font-medium text-dc-blue uppercase tracking-[0.08em] mb-4" data-reveal>Results</p>
+          <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.15]" data-reveal data-reveal-delay="1">Measurable impact from day one</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal data-reveal-delay="2">
+          <div class="bg-white rounded-xl border border-dc-g-20 p-8 text-center" data-tour="impact-card-1">
+            <p class="text-[48px] font-bold text-dc-g-90 counter leading-none mb-2" data-target="70" data-suffix="%">0%</p>
+            <p class="text-[14px] font-semibold text-dc-g-90 mb-1">Less time on reporting</p>
+            <p class="text-[13px] text-dc-g-50">From months to weeks. From manual to automatic.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-dc-g-20 p-8 text-center" data-tour="impact-card-2">
+            <p class="text-[48px] font-bold text-dc-g-90 counter leading-none mb-2" data-target="3" data-suffix="x">0x</p>
+            <p class="text-[14px] font-semibold text-dc-g-90 mb-1">More data coverage</p>
+            <p class="text-[13px] text-dc-g-50">From partial to full Scope 1, 2 and 3 visibility.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-dc-g-20 p-8 text-center" data-tour="impact-card-3">
+            <p class="text-[48px] font-bold text-dc-g-90 counter leading-none mb-2" data-target="25" data-suffix="%">0%</p>
+            <p class="text-[14px] font-semibold text-dc-g-90 mb-1">Operational savings</p>
+            <p class="text-[13px] text-dc-g-50">Fewer tools, less manual work, less overhead.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== S6: USE CASES ========== -->
+    <section id="use-cases" class="relative py-28 px-6 border-t border-dc-g-20 overflow-hidden" data-tour="use-cases">
+      <!-- Branch motif: use cases — connected trees, different structure from hero/KF -->
+      <svg class="branch-motif inset-0 w-full h-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-branch-ink>
+        <g class="branch-base">
+          <!-- LEFT TREE — trunk x=0, reaching toward use case cards -->
+          <!-- Content: header y≈40-100, card grid y≈160-480 (2 rows of 3) -->
+          <!-- Card left edge: x≈100, first card center x≈267 -->
+          <path d="M0 30 L0 570"/><!-- trunk -->
+
+          <!-- Branch 1: y=100, toward header -->
+          <path d="M0 100 Q0 100 10 100 L180 100"/>
+
+          <!-- Branch 2: y=220, reaches first card row (left card top area) -->
+          <path d="M0 220 Q0 220 10 220 L100 220"/>
+          <path d="M100 220 L100 280 Q100 290 110 290 L170 290"/><!-- sub down toward card mid -->
+
+          <!-- Branch 3: y=400, reaches second card row -->
+          <path d="M0 400 Q0 400 10 400 L140 400"/>
+          <path d="M140 400 L140 450 Q140 460 150 460 L210 460"/><!-- sub toward bottom card -->
+          <path d="M140 400 L140 350 Q140 340 150 340 L200 340"/><!-- sub up between rows -->
+
+          <circle cx="0" cy="30" r="2"/><circle cx="180" cy="100" r="2"/>
+          <circle cx="100" cy="220" r="2"/><circle cx="170" cy="290" r="2"/>
+          <circle cx="140" cy="400" r="2"/><circle cx="210" cy="460" r="2"/>
+          <circle cx="200" cy="340" r="2"/><circle cx="0" cy="570" r="2"/>
+
+          <!-- RIGHT TREE — trunk x=1200 -->
+          <!-- Card right edge: x≈1100, third card center x≈933 -->
+          <path d="M1200 50 L1200 580"/>
+
+          <!-- Branch 1: y=130, toward header -->
+          <path d="M1200 130 Q1200 130 1190 130 L1050 130"/>
+
+          <!-- Branch 2: y=250, reaches first row right card -->
+          <path d="M1200 250 Q1200 250 1190 250 L1100 250"/>
+          <path d="M1100 250 L1100 200 Q1100 190 1090 190 L1030 190"/><!-- sub up toward card top -->
+
+          <!-- Branch 3: y=420, reaches second row right card -->
+          <path d="M1200 420 Q1200 420 1190 420 L1060 420"/>
+          <path d="M1060 420 L1060 470 Q1060 480 1050 480 L990 480"/><!-- sub down into card -->
+
+          <!-- Branch 4: y=530, short near CTA -->
+          <path d="M1200 530 Q1200 530 1190 530 L1120 530"/>
+
+          <circle cx="1200" cy="50" r="2"/><circle cx="1050" cy="130" r="2"/>
+          <circle cx="1100" cy="250" r="2"/><circle cx="1030" cy="190" r="2"/>
+          <circle cx="1060" cy="420" r="2"/><circle cx="990" cy="480" r="2"/>
+          <circle cx="1120" cy="530" r="2"/><circle cx="1200" cy="580" r="2"/>
+        </g>
+        <g class="branch-blue">
+          <path d="M0 30 L0 570" data-from="0,30"/>
+          <path d="M0 100 Q0 100 10 100 L180 100" data-from="0,100"/>
+          <path d="M0 220 Q0 220 10 220 L100 220" data-from="0,220"/>
+          <path d="M100 220 L100 280 Q100 290 110 290 L170 290" data-from="100,220"/>
+          <path d="M0 400 Q0 400 10 400 L140 400" data-from="0,400"/>
+          <path d="M140 400 L140 450 Q140 460 150 460 L210 460" data-from="140,400"/>
+          <path d="M140 400 L140 350 Q140 340 150 340 L200 340" data-from="140,400"/>
+          <circle cx="0" cy="30" r="2"/><circle cx="180" cy="100" r="2"/>
+          <circle cx="100" cy="220" r="2"/><circle cx="170" cy="290" r="2"/>
+          <circle cx="140" cy="400" r="2"/><circle cx="210" cy="460" r="2"/>
+          <circle cx="200" cy="340" r="2"/><circle cx="0" cy="570" r="2"/>
+          <path d="M1200 50 L1200 580" data-from="1200,50"/>
+          <path d="M1200 130 Q1200 130 1190 130 L1050 130" data-from="1200,130"/>
+          <path d="M1200 250 Q1200 250 1190 250 L1100 250" data-from="1200,250"/>
+          <path d="M1100 250 L1100 200 Q1100 190 1090 190 L1030 190" data-from="1100,250"/>
+          <path d="M1200 420 Q1200 420 1190 420 L1060 420" data-from="1200,420"/>
+          <path d="M1060 420 L1060 470 Q1060 480 1050 480 L990 480" data-from="1060,420"/>
+          <path d="M1200 530 Q1200 530 1190 530 L1120 530" data-from="1200,530"/>
+          <circle cx="1200" cy="50" r="2"/><circle cx="1050" cy="130" r="2"/>
+          <circle cx="1100" cy="250" r="2"/><circle cx="1030" cy="190" r="2"/>
+          <circle cx="1060" cy="420" r="2"/><circle cx="990" cy="480" r="2"/>
+          <circle cx="1120" cy="530" r="2"/><circle cx="1200" cy="580" r="2"/>
+        </g>
+      </svg>
+      <div class="max-w-[1000px] mx-auto relative z-10">
+        <div class="text-center mb-16">
+          <p class="text-[12px] font-medium text-dc-blue uppercase tracking-[0.08em] mb-4" data-reveal>Solutions</p>
+          <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.15] mb-4" data-reveal data-reveal-delay="1">Every framework. One platform.</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <a href="#" class="group block rounded-2xl border border-dc-g-20 bg-white p-6 hover:shadow-dc-md hover:border-dc-g-30 transition-all" data-reveal data-reveal-delay="1" data-tour="use-case-csrd">
+            <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center mb-4">
+              <svg width="18" height="18" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3 class="text-[15px] font-semibold text-dc-g-90 mb-1.5">CSRD Reporting</h3>
+            <p class="text-[13px] text-dc-g-50 leading-relaxed mb-4">Double materiality, ESRS datapoints, XBRL-ready reports. Fully aligned with the European standard.</p>
+            <span class="text-[13px] font-medium text-dc-blue opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+              Learn more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+          <a href="#" class="group block rounded-2xl border border-dc-g-20 bg-white p-6 hover:shadow-dc-md hover:border-dc-g-30 transition-all" data-reveal data-reveal-delay="2" data-tour="use-case-carbon-footprint">
+            <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center mb-4">
+              <svg width="18" height="18" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </div>
+            <h3 class="text-[15px] font-semibold text-dc-g-90 mb-1.5">Carbon Footprint</h3>
+            <p class="text-[13px] text-dc-g-50 leading-relaxed mb-4">Scope 1, 2 and 3 calculation with GHG Protocol methodology. TUV Rheinland verified.</p>
+            <span class="text-[13px] font-medium text-dc-blue opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+              Learn more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+          <a href="#" class="group block rounded-2xl border border-dc-g-20 bg-white p-6 hover:shadow-dc-md hover:border-dc-g-30 transition-all" data-reveal data-reveal-delay="3" data-tour="use-case-lca">
+            <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center mb-4">
+              <svg width="18" height="18" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </div>
+            <h3 class="text-[15px] font-semibold text-dc-g-90 mb-1.5">Life Cycle Assessment</h3>
+            <p class="text-[13px] text-dc-g-50 leading-relaxed mb-4">Product-level impact analysis. Understand the environmental footprint of every SKU.</p>
+            <span class="text-[13px] font-medium text-dc-blue opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+              Learn more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+          <a href="#" class="group block rounded-2xl border border-dc-g-20 bg-white p-6 hover:shadow-dc-md hover:border-dc-g-30 transition-all" data-reveal data-reveal-delay="1" data-tour="use-case-ecovadis">
+            <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center mb-4">
+              <svg width="18" height="18" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3 class="text-[15px] font-semibold text-dc-g-90 mb-1.5">EcoVadis</h3>
+            <p class="text-[13px] text-dc-g-50 leading-relaxed mb-4">Score improvement with pre-filled questionnaires and automated evidence management.</p>
+            <span class="text-[13px] font-medium text-dc-blue opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+              Learn more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+          <a href="#" class="group block rounded-2xl border border-dc-g-20 bg-white p-6 hover:shadow-dc-md hover:border-dc-g-30 transition-all" data-reveal data-reveal-delay="2" data-tour="use-case-iso">
+            <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center mb-4">
+              <svg width="18" height="18" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="text-[15px] font-semibold text-dc-g-90 mb-1.5">ISO 14001 / 14064</h3>
+            <p class="text-[13px] text-dc-g-50 leading-relaxed mb-4">Audit-ready documentation and complete evidence trails for ISO certification.</p>
+            <span class="text-[13px] font-medium text-dc-blue opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+              Learn more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+          <a href="#" class="group block rounded-2xl border border-dc-g-20 bg-white p-6 hover:shadow-dc-md hover:border-dc-g-30 transition-all" data-reveal data-reveal-delay="3" data-tour="use-case-supplier">
+            <div class="w-9 h-9 rounded-lg bg-dc-blue-5 flex items-center justify-center mb-4">
+              <svg width="18" height="18" fill="none" stroke="#2947FE" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </div>
+            <h3 class="text-[15px] font-semibold text-dc-g-90 mb-1.5">Supplier Engagement</h3>
+            <p class="text-[13px] text-dc-g-50 leading-relaxed mb-4">Collect supply chain data, assess supplier performance, and reduce Scope 3 emissions.</p>
+            <span class="text-[13px] font-medium text-dc-blue opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+              Learn more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <!-- Inline CTA — only "Book a demo" -->
+        <div class="text-center mt-10" data-reveal>
+          <a href="#cta" class="bg-dc-blue text-white text-[14px] font-medium px-6 py-2.5 rounded-xl hover:bg-dc-blue-h transition-colors shadow-dc-sm inline-block">Book a demo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== S7: CUSTOMERS (merged Industries + Testimonials) ========== -->
+    <section id="customers" class="py-28 bg-dc-g-5 border-t border-dc-g-20 overflow-hidden" data-tour="customers">
+      <div class="max-w-[1000px] mx-auto px-6">
+        <div class="text-center mb-16">
+          <p class="text-[12px] font-medium text-dc-blue uppercase tracking-[0.08em] mb-4" data-reveal>Customers</p>
+          <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.15] mb-4" data-reveal data-reveal-delay="1">Trusted across industries</h2>
+          <p class="text-[16px] text-dc-g-50 max-w-[480px] mx-auto" data-reveal data-reveal-delay="2">From manufacturing to financial services, real companies sharing real results.</p>
+        </div>
+      </div>
+
+        <!-- Customer cards carousel: auto-scrolls, pauses on hover -->
+        <div class="customer-carousel">
+          <div class="customer-track">
+            <!-- Card 1: KLN Iberia -->
+            <div class="customer-card bg-white rounded-2xl border border-dc-g-20 p-7" data-tour="customer-kln">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-dc-g-5 border border-dc-g-20 flex items-center justify-center flex-shrink-0">
+                  <span class="text-[10px] font-bold text-dc-g-50">LOGO</span>
+                </div>
+                <div>
+                  <p class="text-[13px] font-semibold text-dc-g-90">KLN Iberia</p>
+                  <span class="text-[10px] font-medium text-dc-blue bg-dc-blue-5 px-2 py-0.5 rounded-full">Manufacturing</span>
+                </div>
+              </div>
+              <blockquote class="text-[14px] text-dc-g-70 italic leading-relaxed mb-5">"Dcycle helped us consolidate 6 facilities across 2 countries into a single source of truth. Our auditors couldn't believe the level of traceability."</blockquote>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-dc-blue-5 text-dc-blue text-[11px] font-bold flex items-center justify-center">LP</div>
+                  <div><p class="text-[12px] font-semibold text-dc-g-90">Lina Pena</p><p class="text-[11px] text-dc-g-50">Corp. Services Director</p></div>
+                </div>
+                <div class="text-right"><p class="text-[18px] font-bold text-dc-blue leading-none">6</p><p class="text-[10px] text-dc-g-50">sites unified</p></div>
+              </div>
+            </div>
+            <!-- Card 2: Monells -->
+            <div class="customer-card bg-white rounded-2xl border border-dc-g-20 p-7" data-tour="customer-monells">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-dc-g-5 border border-dc-g-20 flex items-center justify-center flex-shrink-0">
+                  <span class="text-[10px] font-bold text-dc-g-50">LOGO</span>
+                </div>
+                <div>
+                  <p class="text-[13px] font-semibold text-dc-g-90">Embutidos Monells</p>
+                  <span class="text-[10px] font-medium text-dc-blue bg-dc-blue-5 px-2 py-0.5 rounded-full">Food &amp; Beverage</span>
+                </div>
+              </div>
+              <blockquote class="text-[14px] text-dc-g-70 italic leading-relaxed mb-5">"I see your help as super necessary — I can't imagine maintaining the contract without your advisory component. We went from scattered spreadsheets to a unified system in weeks."</blockquote>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-dc-blue-5 text-dc-blue text-[11px] font-bold flex items-center justify-center">YC</div>
+                  <div><p class="text-[12px] font-semibold text-dc-g-90">Yolanda Carazo</p><p class="text-[11px] text-dc-g-50">Environmental Manager</p></div>
+                </div>
+                <div class="text-right"><p class="text-[18px] font-bold text-dc-blue leading-none">60%</p><p class="text-[10px] text-dc-g-50">less time spent</p></div>
+              </div>
+            </div>
+            <!-- Card 3: BlueSun -->
+            <div class="customer-card bg-white rounded-2xl border border-dc-g-20 p-7" data-tour="customer-bluesun">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-dc-g-5 border border-dc-g-20 flex items-center justify-center flex-shrink-0">
+                  <span class="text-[10px] font-bold text-dc-g-50">LOGO</span>
+                </div>
+                <div>
+                  <p class="text-[13px] font-semibold text-dc-g-90">BlueSun</p>
+                  <span class="text-[10px] font-medium text-dc-blue bg-dc-blue-5 px-2 py-0.5 rounded-full">Energy</span>
+                </div>
+              </div>
+              <blockquote class="text-[14px] text-dc-g-70 italic leading-relaxed mb-5">"After evaluating alternatives, Dcycle's LCA is by far the best. The flexibility is the key differentiator — we can model any product at SKU level."</blockquote>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-dc-blue-5 text-dc-blue text-[11px] font-bold flex items-center justify-center">SA</div>
+                  <div><p class="text-[12px] font-semibold text-dc-g-90">Sarfraz Ahmed</p><p class="text-[11px] text-dc-g-50">Head of Sustainability</p></div>
+                </div>
+                <div class="text-right"><p class="text-[18px] font-bold text-dc-blue leading-none">200+</p><p class="text-[10px] text-dc-g-50">SKUs analysed</p></div>
+              </div>
+            </div>
+            <!-- Card 4: Finsolutia -->
+            <div class="customer-card bg-white rounded-2xl border border-dc-g-20 p-7" data-tour="customer-finsolutia">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-dc-g-5 border border-dc-g-20 flex items-center justify-center flex-shrink-0">
+                  <span class="text-[10px] font-bold text-dc-g-50">LOGO</span>
+                </div>
+                <div>
+                  <p class="text-[13px] font-semibold text-dc-g-90">Finsolutia</p>
+                  <span class="text-[10px] font-medium text-dc-blue bg-dc-blue-5 px-2 py-0.5 rounded-full">Finance</span>
+                </div>
+              </div>
+              <blockquote class="text-[14px] text-dc-g-70 italic leading-relaxed mb-5">"Our investors value our ESG commitment. Dcycle made us a reference in the financial sector — we can respond to any audit or client request instantly."</blockquote>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-dc-blue-5 text-dc-blue text-[11px] font-bold flex items-center justify-center">TV</div>
+                  <div><p class="text-[12px] font-semibold text-dc-g-90">Teresa de Vicente</p><p class="text-[11px] text-dc-g-50">Sustainability Lead</p></div>
+                </div>
+                <div class="text-right"><p class="text-[18px] font-bold text-dc-blue leading-none">100%</p><p class="text-[10px] text-dc-g-50">audit-ready</p></div>
+              </div>
+            </div>
+            <!-- Duplicates for seamless loop -->
+            <div class="customer-card bg-white rounded-2xl border border-dc-g-20 p-7" aria-hidden="true">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-dc-g-5 border border-dc-g-20 flex items-center justify-center flex-shrink-0"><span class="text-[10px] font-bold text-dc-g-50">LOGO</span></div>
+                <div><p class="text-[13px] font-semibold text-dc-g-90">KLN Iberia</p><span class="text-[10px] font-medium text-dc-blue bg-dc-blue-5 px-2 py-0.5 rounded-full">Manufacturing</span></div>
+              </div>
+              <blockquote class="text-[14px] text-dc-g-70 italic leading-relaxed mb-5">"Dcycle helped us consolidate 6 facilities across 2 countries into a single source of truth. Our auditors couldn't believe the level of traceability."</blockquote>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-dc-blue-5 text-dc-blue text-[11px] font-bold flex items-center justify-center">LP</div><div><p class="text-[12px] font-semibold text-dc-g-90">Lina Pena</p><p class="text-[11px] text-dc-g-50">Corp. Services Director</p></div></div>
+                <div class="text-right"><p class="text-[18px] font-bold text-dc-blue leading-none">6</p><p class="text-[10px] text-dc-g-50">sites unified</p></div>
+              </div>
+            </div>
+            <div class="customer-card bg-white rounded-2xl border border-dc-g-20 p-7" aria-hidden="true">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-dc-g-5 border border-dc-g-20 flex items-center justify-center flex-shrink-0"><span class="text-[10px] font-bold text-dc-g-50">LOGO</span></div>
+                <div><p class="text-[13px] font-semibold text-dc-g-90">Embutidos Monells</p><span class="text-[10px] font-medium text-dc-blue bg-dc-blue-5 px-2 py-0.5 rounded-full">Food &amp; Beverage</span></div>
+              </div>
+              <blockquote class="text-[14px] text-dc-g-70 italic leading-relaxed mb-5">"I see your help as super necessary — I can't imagine maintaining the contract without your advisory component."</blockquote>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-dc-blue-5 text-dc-blue text-[11px] font-bold flex items-center justify-center">YC</div><div><p class="text-[12px] font-semibold text-dc-g-90">Yolanda Carazo</p><p class="text-[11px] text-dc-g-50">Environmental Manager</p></div></div>
+                <div class="text-right"><p class="text-[18px] font-bold text-dc-blue leading-none">60%</p><p class="text-[10px] text-dc-g-50">less time spent</p></div>
+              </div>
+            </div>
+            <div class="customer-card bg-white rounded-2xl border border-dc-g-20 p-7" aria-hidden="true">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-dc-g-5 border border-dc-g-20 flex items-center justify-center flex-shrink-0"><span class="text-[10px] font-bold text-dc-g-50">LOGO</span></div>
+                <div><p class="text-[13px] font-semibold text-dc-g-90">BlueSun</p><span class="text-[10px] font-medium text-dc-blue bg-dc-blue-5 px-2 py-0.5 rounded-full">Energy</span></div>
+              </div>
+              <blockquote class="text-[14px] text-dc-g-70 italic leading-relaxed mb-5">"After evaluating alternatives, Dcycle's LCA is by far the best. The flexibility is the key differentiator."</blockquote>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-dc-blue-5 text-dc-blue text-[11px] font-bold flex items-center justify-center">SA</div><div><p class="text-[12px] font-semibold text-dc-g-90">Sarfraz Ahmed</p><p class="text-[11px] text-dc-g-50">Head of Sustainability</p></div></div>
+                <div class="text-right"><p class="text-[18px] font-bold text-dc-blue leading-none">200+</p><p class="text-[10px] text-dc-g-50">SKUs analysed</p></div>
+              </div>
+            </div>
+            <div class="customer-card bg-white rounded-2xl border border-dc-g-20 p-7" aria-hidden="true">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-dc-g-5 border border-dc-g-20 flex items-center justify-center flex-shrink-0"><span class="text-[10px] font-bold text-dc-g-50">LOGO</span></div>
+                <div><p class="text-[13px] font-semibold text-dc-g-90">Finsolutia</p><span class="text-[10px] font-medium text-dc-blue bg-dc-blue-5 px-2 py-0.5 rounded-full">Finance</span></div>
+              </div>
+              <blockquote class="text-[14px] text-dc-g-70 italic leading-relaxed mb-5">"Our investors value our ESG commitment. Dcycle made us a reference in the financial sector."</blockquote>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-dc-blue-5 text-dc-blue text-[11px] font-bold flex items-center justify-center">TV</div><div><p class="text-[12px] font-semibold text-dc-g-90">Teresa de Vicente</p><p class="text-[11px] text-dc-g-50">Sustainability Lead</p></div></div>
+                <div class="text-right"><p class="text-[18px] font-bold text-dc-blue leading-none">100%</p><p class="text-[10px] text-dc-g-50">audit-ready</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-12 px-6" data-reveal>
+          <a href="#cta" class="bg-dc-blue text-white text-[14px] font-medium px-7 py-3 rounded-xl hover:bg-dc-blue-h transition-colors inline-block shadow-dc-sm">Join 2,000+ companies</a>
+          <p class="text-[12px] text-dc-g-50 mt-3">No commitment. 30-minute walkthrough.</p>
+        </div>
+    </section>
+
+    <!-- ========== MEDIA & PRESS ========== -->
+    <section id="press" class="py-28 px-6 border-t border-dc-g-20" data-tour="press">
+      <div class="max-w-[1000px] mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-[12px] font-medium text-dc-blue uppercase tracking-[0.08em] mb-4" data-reveal>In the press</p>
+          <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.15] mb-4" data-reveal data-reveal-delay="1">Making headlines</h2>
+        </div>
+
+        <!-- Media logos -->
+        <div class="flex flex-wrap items-center justify-center gap-8 md:gap-14 mb-16" data-reveal data-reveal-delay="2">
+          <span class="text-[14px] font-semibold text-dc-g-30 tracking-wide">TechCrunch</span>
+          <span class="text-[14px] font-semibold text-dc-g-30 tracking-wide">El Economista</span>
+          <span class="text-[14px] font-semibold text-dc-g-30 tracking-wide">Expansion</span>
+          <span class="text-[14px] font-semibold text-dc-g-30 tracking-wide">Business Insider</span>
+          <span class="text-[14px] font-semibold text-dc-g-30 tracking-wide">Forbes</span>
+        </div>
+
+        <!-- Blog / News cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5" data-reveal data-reveal-delay="3">
+          <a href="#" class="group block bg-white rounded-xl border border-dc-g-20 overflow-hidden hover:shadow-dc-md hover:border-dc-g-30 transition-all" data-tour="press-card-1">
+            <div class="aspect-[16/9] bg-dc-blue-5 grid-bg flex items-center justify-center">
+              <p class="text-[12px] text-dc-g-50 font-medium">Article image</p>
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-medium text-dc-blue uppercase tracking-[0.06em]">Blog</span>
+              <h3 class="text-[14px] font-semibold text-dc-g-90 mt-2 mb-2 leading-snug group-hover:text-dc-blue transition-colors">How to prepare your CSRD report: a step-by-step guide for 2026</h3>
+              <p class="text-[12px] text-dc-g-50">5 min read</p>
+            </div>
+          </a>
+          <a href="#" class="group block bg-white rounded-xl border border-dc-g-20 overflow-hidden hover:shadow-dc-md hover:border-dc-g-30 transition-all" data-tour="press-card-2">
+            <div class="aspect-[16/9] bg-dc-blue-5 grid-bg flex items-center justify-center">
+              <p class="text-[12px] text-dc-g-50 font-medium">Article image</p>
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-medium text-dc-blue uppercase tracking-[0.06em]">News</span>
+              <h3 class="text-[14px] font-semibold text-dc-g-90 mt-2 mb-2 leading-snug group-hover:text-dc-blue transition-colors">Dcycle raises Series A to scale ESG data platform across Europe</h3>
+              <p class="text-[12px] text-dc-g-50">3 min read</p>
+            </div>
+          </a>
+          <a href="#" class="group block bg-white rounded-xl border border-dc-g-20 overflow-hidden hover:shadow-dc-md hover:border-dc-g-30 transition-all" data-tour="press-card-3">
+            <div class="aspect-[16/9] bg-dc-blue-5 grid-bg flex items-center justify-center">
+              <p class="text-[12px] text-dc-g-50 font-medium">Article image</p>
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-medium text-dc-blue uppercase tracking-[0.06em]">Guide</span>
+              <h3 class="text-[14px] font-semibold text-dc-g-90 mt-2 mb-2 leading-snug group-hover:text-dc-blue transition-colors">Carbon footprint calculator: Scope 1, 2 and 3 explained</h3>
+              <p class="text-[12px] text-dc-g-50">8 min read</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="text-center mt-10" data-reveal>
+          <a href="#" class="text-[14px] font-medium text-dc-blue hover:text-dc-blue-h transition-colors inline-flex items-center gap-1.5">
+            View all resources
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== S8: SECURITY ========== -->
+    <section id="security" class="py-28 px-6 bg-dc-g-5 border-t border-dc-g-20" data-tour="security">
+      <div class="max-w-[800px] mx-auto text-center">
+        <p class="text-[12px] font-medium text-dc-blue uppercase tracking-[0.08em] mb-4" data-reveal>Trust & security</p>
+        <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.15] mb-4" data-reveal data-reveal-delay="1">Built for rigour. Certified for trust.</h2>
+        <p class="text-[16px] text-dc-g-50 max-w-[480px] mx-auto mb-14" data-reveal data-reveal-delay="2">EU-hosted, encrypted, independently verified. Your data meets the highest standards.</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" data-reveal data-reveal-delay="3" data-tour="security-badges">
+          <div class="bg-white rounded-xl border border-dc-g-20 p-5 flex flex-col items-center gap-2.5">
+            <svg width="22" height="22" fill="none" stroke="#415162" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span class="text-[11px] font-semibold text-dc-g-70">TUV Rheinland</span>
+          </div>
+          <div class="bg-white rounded-xl border border-dc-g-20 p-5 flex flex-col items-center gap-2.5">
+            <svg width="22" height="22" fill="none" stroke="#415162" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="text-[11px] font-semibold text-dc-g-70">ISO 27001</span>
+          </div>
+          <div class="bg-white rounded-xl border border-dc-g-20 p-5 flex flex-col items-center gap-2.5">
+            <svg width="22" height="22" fill="none" stroke="#415162" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span class="text-[11px] font-semibold text-dc-g-70">GDPR</span>
+          </div>
+          <div class="bg-white rounded-xl border border-dc-g-20 p-5 flex flex-col items-center gap-2.5">
+            <svg width="22" height="22" fill="none" stroke="#415162" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            <span class="text-[11px] font-semibold text-dc-g-70">GHG Protocol</span>
+          </div>
+          <div class="bg-white rounded-xl border border-dc-g-20 p-5 flex flex-col items-center gap-2.5">
+            <svg width="22" height="22" fill="none" stroke="#415162" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span class="text-[11px] font-semibold text-dc-g-70">SSO &amp; 2FA</span>
+          </div>
+          <div class="bg-white rounded-xl border border-dc-g-20 p-5 flex flex-col items-center gap-2.5">
+            <svg width="22" height="22" fill="none" stroke="#415162" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            <span class="text-[11px] font-semibold text-dc-g-70">EU-hosted</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FINAL CTA ========== -->
+    <section id="cta" class="relative py-28 px-6 bg-dc-g-90 overflow-hidden" data-tour="cta">
+      <!-- Branch motif: CTA — white connected trees on dark background -->
+      <svg class="branch-motif inset-0 w-full h-full opacity-[0.08]" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-branch-white>
+        <!-- LEFT TREE: trunk x=0, reaches toward centered CTA text (max-w-600 = x300-900) -->
+        <path d="M0 20 L0 390" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+
+        <!-- Branch 1: y=100, long reach toward H2 text edge (x≈300) -->
+        <path d="M0 100 Q0 100 10 100 L260 100" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+        <path d="M260 100 L260 60 Q260 50 270 50 L330 50" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/><!-- sub up toward top of text -->
+
+        <!-- Branch 2: y=200, reaches toward paragraph/button -->
+        <path d="M0 200 Q0 200 10 200 L300 200" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+        <path d="M300 200 L300 250 Q300 260 310 260 L370 260" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/><!-- sub toward button -->
+
+        <!-- Branch 3: y=330, short -->
+        <path d="M0 330 Q0 330 10 330 L160 330" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+
+        <circle cx="0" cy="20" r="2" fill="white"/><circle cx="260" cy="100" r="2" fill="white"/>
+        <circle cx="330" cy="50" r="2" fill="white"/><circle cx="300" cy="200" r="2" fill="white"/>
+        <circle cx="370" cy="260" r="2" fill="white"/><circle cx="160" cy="330" r="2" fill="white"/>
+        <circle cx="0" cy="390" r="2" fill="white"/>
+
+        <!-- RIGHT TREE: trunk x=1200 -->
+        <path d="M1200 30 L1200 395" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+
+        <!-- Branch 1: y=120, long reach toward text edge -->
+        <path d="M1200 120 Q1200 120 1190 120 L940 120" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+        <path d="M940 120 L940 70 Q940 60 930 60 L870 60" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/><!-- sub up -->
+
+        <!-- Branch 2: y=220, toward button area -->
+        <path d="M1200 220 Q1200 220 1190 220 L900 220" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+        <path d="M900 220 L900 270 Q900 280 890 280 L830 280" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/><!-- sub toward button -->
+
+        <!-- Branch 3: y=340, short -->
+        <path d="M1200 340 Q1200 340 1190 340 L1040 340" stroke="white" stroke-width="0.6" vector-effect="non-scaling-stroke"/>
+
+        <circle cx="1200" cy="30" r="2" fill="white"/><circle cx="940" cy="120" r="2" fill="white"/>
+        <circle cx="870" cy="60" r="2" fill="white"/><circle cx="900" cy="220" r="2" fill="white"/>
+        <circle cx="830" cy="280" r="2" fill="white"/><circle cx="1040" cy="340" r="2" fill="white"/>
+        <circle cx="1200" cy="395" r="2" fill="white"/>
+      </svg>
+      <div class="max-w-[600px] mx-auto text-center relative z-10">
+        <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.15] text-white mb-4" data-reveal>Ready to own your ESG data?</h2>
+        <p class="text-[16px] text-white/50 mb-10" data-reveal data-reveal-delay="1">See how Dcycle can cut your reporting time by 70% and give your auditors what they need — the first time.</p>
+        <div data-reveal data-reveal-delay="2">
+          <a href="#" class="inline-block bg-dc-blue text-white text-[14px] font-medium px-8 py-3.5 rounded-xl hover:bg-dc-blue-h transition-colors shadow-dc-md" data-tour="final-cta">Book a demo</a>
+          <p class="text-[12px] text-white/30 mt-4">No commitment. 30-minute walkthrough with our team.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BUILD WITH DCYCLE ========== -->
+    <section id="developers" class="py-28 px-6 border-t border-dc-g-20" data-tour="developers">
+      <div class="max-w-[800px] mx-auto text-center">
+        <div class="w-10 h-10 rounded-lg bg-dc-g-90 flex items-center justify-center mx-auto mb-6" data-reveal>
+          <svg width="20" height="20" fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h2 class="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.15] mb-4" data-reveal data-reveal-delay="1">Build with Dcycle</h2>
+        <p class="text-[16px] text-dc-g-50 max-w-[480px] mx-auto mb-10" data-reveal data-reveal-delay="2">Access our APIs, integrate with your systems, and get technical support from our engineering team. Everything you need to scale ESG data management.</p>
+        <div class="flex items-center justify-center gap-4" data-reveal data-reveal-delay="3">
+          <a href="#" class="text-[14px] font-medium text-dc-g-90 px-5 py-2.5 rounded-xl border border-dc-g-20 hover:border-dc-g-30 hover:shadow-dc-sm transition-all flex items-center gap-2">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            API Documentation
+          </a>
+          <a href="#" class="text-[14px] font-medium text-dc-g-90 px-5 py-2.5 rounded-xl border border-dc-g-20 hover:border-dc-g-30 hover:shadow-dc-sm transition-all flex items-center gap-2">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Help Center
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER (with European Presence integrated) ========== -->
+  <footer>
+    <!-- European presence bar -->
+    <div class="bg-dc-g-5 border-t border-dc-g-20 py-8 px-6">
+      <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+        <div class="flex items-center gap-3 text-dc-g-90">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="text-[14px] font-semibold">European-born. Regulation-ready.</span>
+        </div>
+        <div class="flex items-center gap-8 text-dc-g-70 text-[13px] font-medium">
+          <span>Madrid <span class="text-dc-g-50 text-[11px]">HQ</span></span>
+          <span>London <span class="text-dc-g-50 text-[11px]">UK</span></span>
+          <span>Munich <span class="text-dc-g-50 text-[11px]">DACH</span></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-[11px] text-dc-g-50 font-medium">
+          <span class="bg-dc-g-20 px-2.5 py-0.5 rounded-full">CSRD</span>
+          <span class="bg-dc-g-20 px-2.5 py-0.5 rounded-full">MITECO</span>
+          <span class="bg-dc-g-20 px-2.5 py-0.5 rounded-full">ISO 14064</span>
+          <span class="bg-dc-g-20 px-2.5 py-0.5 rounded-full">EUDR</span>
+          <span class="bg-dc-g-20 px-2.5 py-0.5 rounded-full">UK SRS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer links -->
+    <div class="py-10 px-6">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-8">
+          <div>
+            <div class="mb-2">
+              <img src="logo_dcycle.png" alt="Dcycle" class="h-[18px] w-auto">
+            </div>
+            <p class="text-[12px] text-dc-g-50">Own your ESG data.</p>
+          </div>
+          <div class="flex flex-wrap gap-x-8 gap-y-2 text-[12px] text-dc-g-50">
+            <a href="#" class="hover:text-dc-g-90 transition-colors">Product</a>
+            <a href="#" class="hover:text-dc-g-90 transition-colors">Solutions</a>
+            <a href="#" class="hover:text-dc-g-90 transition-colors">Customers</a>
+            <a href="#" class="hover:text-dc-g-90 transition-colors">Resources</a>
+            <a href="#" class="hover:text-dc-g-90 transition-colors">Pricing</a>
+            <a href="#" class="hover:text-dc-g-90 transition-colors">About</a>
+            <a href="#" class="hover:text-dc-g-90 transition-colors">Careers</a>
+            <a href="#" class="hover:text-dc-g-90 transition-colors">Contact</a>
+          </div>
+        </div>
+        <div class="border-t border-dc-g-20 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-[11px] text-dc-g-50">&copy; 2026 Dcycle Technologies S.L. All rights reserved.</p>
+          <div class="flex items-center gap-6 text-[11px] text-dc-g-50">
+            <a href="#" class="hover:text-dc-g-90 transition-colors">Privacy Policy</a>
+            <a href="#" class="hover:text-dc-g-90 transition-colors">Terms of Service</a>
+            <a href="#" class="hover:text-dc-g-90 transition-colors">Cookie Settings</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JS ========== -->
+  <script src="main.js"></script>
+
+  <!-- driver.js tour scaffold (uncomment to activate) -->
+  <!--
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.4.0/dist/driver.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.4.0/dist/driver.js.iife.js"></script>
+  <script>
+    const tour = window.driver.js.driver({
+      showProgress: true,
+      animate: true,
+      steps: [
+        { element: '[data-tour="hero"]',                   popover: { title: 'Welcome to Dcycle', description: 'The all-in-one ESG platform for carbon footprint, CSRD, LCA, EcoVadis and ISO compliance.', side: 'bottom' }},
+        { element: '[data-tour="step-collect"]',           popover: { title: '1. Collect', description: 'Upload invoices, connect ERPs, or drag and drop. Dcycle extracts and classifies automatically.', side: 'right' }},
+        { element: '[data-tour="step-connect"]',           popover: { title: '2. Connect', description: 'Every data point is automatically mapped to every project and framework.', side: 'left' }},
+        { element: '[data-tour="step-act"]',               popover: { title: '3. Act', description: 'Generate reports, find reduction opportunities, and respond to client requests.', side: 'right' }},
+        { element: '[data-tour="killer-feature-diagram"]', popover: { title: 'One input, every output', description: 'A single data point feeds carbon footprint, CSRD, ISO, EcoVadis, and more.', side: 'top' }},
+        { element: '[data-tour="customer-kln"]',           popover: { title: 'Customer stories', description: 'Real results from companies like KLN Iberia, Monells and BlueSun.', side: 'top' }},
+        { element: '[data-tour="press"]',                  popover: { title: 'In the press', description: 'Read about Dcycle in leading business and tech publications.', side: 'top' }},
+        { element: '[data-tour="security-badges"]',        popover: { title: 'Enterprise security', description: 'ISO 27001, TUV verified, EU-hosted, GDPR compliant.', side: 'top' }},
+        { element: '[data-tour="developers"]',             popover: { title: 'Build with Dcycle', description: 'Access APIs and integrate Dcycle into your existing systems.', side: 'top' }},
+        { element: '[data-tour="final-cta"]',              popover: { title: 'Get started', description: 'Book a 30-minute demo with our team.', side: 'top' }},
+      ],
+    });
+    // tour.drive();
+  </script>
+  -->
+</body>
+</html>
